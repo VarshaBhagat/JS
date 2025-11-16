@@ -1,0 +1,55 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .btn {
+            height: 50px;
+            width: 50px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <input value="0" id="minMSB" class="btn" />
+    <input value="0" id="minLSB" class="btn" />
+    <input value="0" id="secMSB" class="btn" />
+    <input value="0" id="secLSB" class="btn" />
+    <div>
+        <button id="start">start</button>
+        <button disabled id="stop" disabled>stop</button>
+        <button id="restart">restart</button>
+    </div>
+    <script>
+        let startBtn = document.getElementById("start")
+        let stopBtn = document.getElementById("stop")
+        let restartBtn = document.getElementById("restart")
+        let minMSB = document.getElementById("minMSB")
+        let minLSB = document.getElementById("minLSB")
+        let secMSB = document.getElementById("secMSB")
+        let secLSB = document.getElementById("secLSB")
+
+        startBtn.addEventListener("click", () => {
+
+            stopBtn.disabled = false
+            startBtn.disabled = true
+     
+        })
+        stopBtn.addEventListener("click", () => {
+            startBtn.disabled = false
+            stopBtn.disabled = true
+      
+        })
+        restartBtn.addEventListener("click", () => {
+            minMSB.value = 0
+            minLSB.value = 0
+            secMSB.value = 0
+            secLSB.value = 0
+        })
+    </script>
+</body>
+
+</html>

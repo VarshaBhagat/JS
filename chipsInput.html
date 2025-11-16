@@ -1,0 +1,77 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .chip {
+            background: gray;
+            width: fit-content;
+            padding: 5px;
+            border-radius: 20px;
+            color: white;
+            padding: 5px 10px;
+        }
+
+        .btn {
+            background: none;
+            border: 0;
+            color: red;
+        }
+
+        .chip-display {
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <form class="form">
+        <input type="text" type="text" placeholder="Type and Enter" class="input" />
+    </form>
+    <div class="chip-display"></div>
+    <template id="chip-template">
+        <div class="chip">
+            <span class="name"></span>
+            <button class="btn">X</button>
+        </div>
+    </template>
+    <script>
+        let chipTemplate = document.getElementById("chip-template")
+        let chipDisplay = document.querySelector(".chip-display")
+        let form = document.querySelector(".form")
+        let input = document.querySelector(".input")
+        class Chip {
+            constructor(name) {
+                let chip = chipTemplate.content.cloneNode(true)
+                this.chip = chip.querySelector(".chip")
+                this.chipName = this.chip.querySelector(".name")
+                this.chip.querySelector(".btn").addEventListener("click", this.onRemove)
+                this.setName(name)
+                chipDisplay.appendChild(this.chip)
+            }
+            setName(name) {
+                this.chipName.textContent = name
+                console.log(this.chipName, "te", name)
+            }
+            onRemove(e) {
+                e.target.parentElement.remove()
+            }
+        }
+        form.addEventListener("submit", (e) => {
+
+            e.preventDefault()
+            let val = input.value
+            if (val.length) {
+                chip = new Chip()
+                chip.setName(input.value)
+                input.value = ""
+            }
+        })
+    </script>
+
+</body>
+
+</html>

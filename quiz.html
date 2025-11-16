@@ -1,0 +1,57 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="content"></div>
+    <script>
+        const getData = async () => {
+            let res = await fetch('https://opentdb.com/api.php?amount=1&type=multiple')
+            let question = await res.json()
+            return question
+        }
+        const showQuestion = async () => {
+            let data = await getData()
+            let content = document.querySelector(".content")
+            console.log(data)
+            data?.results.forEach(element => {
+                let allAnswers = [...element.incorrect_answers, element.correct_answer];
+                let html = `<h1>${element.question}</h1>
+                    <form id="quiz-form">
+                        ${allAnswers.map((ans, i) =>
+                    `
+                        <label>
+                            <input type="radio" name="answer" value="${ans}" id="ans${i}">
+                            ${ans}
+                        </label>
+                        <br>
+                    `
+                    ).join("")
+                    }
+                    <button type="submit">Submit</button>
+                    </form>
+                `
+                content.innerHTML += html;
+                let quiz = document.querySelector("#quiz-form")
+                quiz.addEventListener("submit", (e) => {
+                    e.preventDefault()
+                    let selectedValue = quiz.answer.value;
+                    let correct_answer=data.results[0].correct_answer
+                    if(selectedValue==correct_answer){
+                        alert("correct")
+                    } else {
+                        alert("incorrect")
+                    }
+                })
+            });
+
+        }
+        showQuestion()
+    </script>
+</body>
+
+</html>

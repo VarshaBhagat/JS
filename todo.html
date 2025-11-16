@@ -1,0 +1,64 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <form id="todoForm">
+        <input type="text" id="inputbox" />
+    </form>
+    <div id="list-container"></div>
+    <template id="todo">
+        <li>
+            <span class="text"></span>
+            <button class="edit">✏️</button>
+            <button class="delete">🗑️</button>
+        </li>
+
+    </template>
+</body>
+<script>
+    let form = document.getElementById("todoForm")
+    let inputBox = document.getElementById("inputbox")
+    let todo = document.getElementById("todo")
+    let listContainer = document.getElementById("list-container")
+    const addItem = (value) => {
+        let item = todo.content.cloneNode(true);
+        item.querySelector(".text").textContent = value
+        listContainer.appendChild(item)
+        inputBox.value = ""
+    }
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (inputBox.value) {
+            addItem(inputBox.value)
+        }
+    })
+    listContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('delete')) {
+            e.target.parentElement.remove()
+        } else if (e.target.classList.contains('edit')) {
+            let parent = e.target;
+            let text = e.target.parentElement.querySelector(".text")
+            const input = document.createElement("input")
+            input.value = text?.textContent
+            console.log(text)
+            parent.parentElement.replaceChild(input, text)
+            parent.textContent = '💾';
+            parent.className = "save"
+        } else if (e.target.classList.contains('save')) {
+            let parent = e.target;
+            let input = e.target.parentElement.querySelector("input")
+            const textElement = document.createElement("span")
+            textElement.textContent = input.value
+            parent.parentElement.replaceChild(textElement, input)
+            parent.textContent = '✏️';
+            parent.className = "edit"
+        }
+    })
+</script>
+
+</html>

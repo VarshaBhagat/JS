@@ -1,0 +1,47 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <ul id="ulTag">
+    </ul>
+    <script type="module">
+        
+        let data
+        const getUrl = async () => {
+            let response = await fetch("https://dummyjson.com/products/search?q=")
+            return await response.json()
+        }
+        data = await getUrl()
+
+        let ulTag = document.getElementById("ulTag")
+        let liTag = document.createElement("li")
+        let fragment = document.createDocumentFragment()
+        let inital = 0, end = 5, index=0;
+        let color=["red", "black", "green", "yellow", "purple"]
+        const updateUi = (inital = 0, end = 5, index=0) => {
+            for (let i = inital; i < end; i++) {
+                let liTag = document.createElement("li")
+                liTag.innerText = data.products[i].title
+                fragment.appendChild(liTag)
+            }     
+            ulTag.innerHTML=""
+            ulTag.appendChild(fragment)
+            ulTag.style.color="#fff"
+            ulTag.style.backgroundColor=color[index%color.length]
+        }
+        updateUi()
+        setInterval(() => {
+            inital += 5
+            end += 5
+            index+=1
+            updateUi(inital, end, index)
+        }, 5000)
+    </script>
+</body>
+
+</html>

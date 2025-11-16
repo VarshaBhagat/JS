@@ -1,0 +1,80 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #table {
+            margin-top: 20px;
+        }
+        .cell {
+            height: 40px;
+            width: 40px;
+            border: 1px solid;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <label for="row">row</label>
+    <input type="range" min="2" max="8" value="0" id="row" list="markers" />
+    <label for="column">column</label>
+    <input type="range" min="2" max="8" value="0" id="column" list="markers" />
+
+    <datalist id="makers">
+        <option value="2"></option>
+        <option value="3"></option>
+        <option value="4"></option>
+        <option value="5"></option>
+        <option value="6"></option>
+        <option value="7"></option>
+        <option value="8"></option>
+    </datalist>
+    <table id="table">
+        <tbody id="table-body"></tbody>
+    </table>
+    <script type="module">
+        function createMatrix(row, column) {
+            let arr = Array.from(Array(row), () => [])
+            let count = 1
+            for (let i = 0; i < column; i++) {
+                for (let j = 0; j < row; j++) {
+                    arr[j][i] = count
+                    count++
+                }
+            }
+            
+            return arr
+        }
+        let tbody = document.getElementById("table-body")
+        const updateTable = (row = 2, column = 2) => {
+            let arr = createMatrix(row, column)
+            tbody.innerHTML = ""
+            for (let i = 0; i < row; i++) {
+                let tr = document.createElement("tr")
+                for (let j = 0; j < column; j++) {
+                    let td = document.createElement("td")
+                    td.textContent = arr[i][j]
+                    td.classList.add("cell")
+                    tr.appendChild(td)
+                }
+                tbody.appendChild(tr)
+            }
+        }
+        let row = document.getElementById("row")
+        let column = document.getElementById("column")
+        let rowVal = +row.value
+        updateTable(+row.value, +column.value)
+
+        row.addEventListener("input", (e) => {
+            updateTable(+e.target.value, +column.value)
+        })
+        column.addEventListener("input", (e) => {
+            updateTable(+row.value, +e.target.value)
+        })
+    </script>
+</body>
+
+</html>

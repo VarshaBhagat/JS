@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Infinite Scroll Posts</title>
+  <style>
+    .post-title {
+      display: flex;
+      gap: 20px;
+      padding: 20px;
+      border-radius: 5px;
+      border: 1px solid grey;
+      margin: 5px 0;
+    }
+
+    .loader {
+      text-align: center;
+      display: none;
+      padding: 20px;
+    }
+
+    .end-of-content {
+      text-align: center;
+      display: none;
+      padding: 20px;
+      color: gray;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="post-container"></div>
+    <div class="loader">Loading...</div>
+    <div class="end-of-content">End of content</div>
+  </div>
+
+  <script>
+    let startIndex = 0;
+    const limit = 10;
+    const totalPosts = 100; // JSONPlaceholder total
+    let isFetching = false;
+
+    const postContainer = document.querySelector(".post-container");
+    const loader = document.querySelector(".loader");
+    const endOfContentEl = document.querySelector(".end-of-content");
+
+    function addPosts(posts = []) {
+      const fragment = document.createDocumentFragment();
+      posts.forEach((post) => {
+        const div = document.createElement("div");
+        div.classList.add("post-title");
+        div.innerHTML = `<span>${post.id}</span><span>${post.title}</span>`;
+        fragment.appendChild(div);
+      });
+      postContainer.appendChild(fragment);
+    }
+
+    async function fetchPosts(start, end) {
+      if (isFetching) return;
+      isFetching = true;
+      toggleLoader(true);
+
+      try {
+        const res = await fetch(
+          `https://jsonplaceholder.typicode.com/posts?_start=${start}&_end=${end}`
+        );
+        const posts = await res.json();
+
+        if (posts.length === 0) {
+          showEndContent();
+          return;
+        }
+
+        addPosts(posts);
+        startIndex += limit;
+      } catch (err) {
+        console.error("Error fetching posts:", err);
+      } finally {
+        isFetching = false;
+        toggleLoader(false);
+      }
+    }
+
+    function toggleLoader(show) {
+      loader.style.display = show ? "block" : "none";
+    }
+
+    function showEndContent() {
+      endOfContentEl.style.display = "block";
+    }
+
+    function handleScroll() {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      if (scrollTop + clientHeight >= scrollHeight - 10 && !isFetching) {
+        if (startIndex < totalPosts) {
+          fetchPosts(startIndex, startIndex + limit);
+        } else {
+          showEndContent();
+        }
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll);
+
+    // initial load
+    fetchPosts(0, limit);
+  </script>
+</body>
+</html>

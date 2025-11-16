@@ -1,0 +1,67 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            width: 20%
+        }
+
+        #grid {
+            display: grid;
+            grid-template-rows: repeat(3, 1fr);
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.2rem
+        }
+
+        #grid>button {
+            width: 5rem;
+            height: 5rem;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="grid"></div>
+    <script>
+        const grid = document.getElementById("grid")
+        class TicTacToe {
+            constructor(root, gridSize = 3) {
+                this.gridSize = gridSize;
+                this.root = root;
+                this.grid = [];
+                this.currentPlayer = 'X';
+                this.winner = null;
+                this.cellFilled = 0;
+                this.populateGrid();
+            }
+            createChild() {
+                const fragment = document.createDocumentFragment()
+                for (let i = 0; i < this.gridSize; i++) {
+                    for (let j = 0; j < this.gridSize; j++) {
+                        const cell = document.createElement('button');
+                        cell.classList.add("cell")
+                        cell.dataset.x = i
+                        cell.dataset.y = j
+                        fragment.appendChild(cell)
+                    }
+                }
+                return fragment
+            }
+            populateGrid() {
+                this.root.appendChild(this.createChild())
+            }
+        }
+
+        const ticTac = new TicTacToe(grid)
+
+    </script>
+
+
+</body>
+
+</html>

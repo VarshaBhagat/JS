@@ -1,0 +1,58 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <progress value="0" max="100" id="progress-bar"></progress>
+    <button id="start">start</button>
+    <button disabled id="stop">stop</button>
+    <button id="restart">restart</button>
+    <script>
+        let progressBar = document.getElementById("progress-bar")
+        let startBtn = document.getElementById("start")
+        let stopBtn = document.getElementById("stop")
+        let restartBtn = document.getElementById("restart")
+        let reqAniFrameId
+        const startProgess = () =>{
+             let val =progressBar.value
+            progressBar.value+=1
+            if(val<100){
+                reqAniFrameId=requestAnimationFrame(startProgess)
+            }
+        }
+        startBtn.addEventListener("click", ()=>{
+           startProgess()
+           stopBtn.disabled=false
+        })
+          stopBtn.addEventListener("click", ()=>{
+            cancelAnimationFrame(reqAniFrameId)
+            
+        })
+        // const startProgess = () => {
+        //     let val = progressBar.value;
+        //     progressBar.value += 1
+        //     if (val < 100) {
+        //         reqAniFrameId= requestAnimationFrame(startProgess)
+        //     }
+        // }
+        // startBtn.addEventListener("click", () => {
+        //     stopBtn.disabled = false
+        //     startBtn.disabled = true
+        //     startProgess()
+        // })
+        // stopBtn.addEventListener("click", () => {
+        //     startBtn.disabled = false
+        //     stopBtn.disabled = true
+        //     cancelAnimationFrame(reqAniFrameId)
+        // })
+        // restartBtn.addEventListener("click", () => {
+        //     progressBar.value = 0
+        // })
+    </script>
+</body>
+
+</html>
